@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* Ensure Leaflet map tiles display correctly */
+.leaflet-container {
+  background: #f8f9fa !important;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.leaflet-tile-pane {
+  opacity: 1 !important;
+}
+
+.leaflet-tile {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Fix for potential CSS conflicts */
+.leaflet-container img {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Professional Route Line Animations */
+.route-line-main {
+  animation: routeAppear 1.5s ease-out forwards;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+
+.route-line-highlight {
+  animation: routeHighlight 2s ease-out 0.5s forwards;
+  opacity: 0;
+}
+
+@keyframes routeAppear {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes routeHighlight {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+/* Enhanced Leaflet Map Styles */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation Controls Enhancement */
+.navigation-controls {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.navigation-controls button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.navigation-controls button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.navigation-controls button:active {
+  transform: translateY(0);
+}
+
+/* Smooth Transitions for Map Elements */
+.leaflet-marker-icon {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.leaflet-marker-icon:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+/* Professional Map Container */
+.map-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.map-container.fullscreen {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Professional Loading Animation */
+.route-loading {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+/* Fullscreen map support */
+.leaflet-container.leaflet-fullscreen {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+  border-radius: 0;
+}
+
+/* Utility: ensure overlay controls stay clickable above tiles */
+.leaflet-container .absolute {
+  pointer-events: auto;
+}
